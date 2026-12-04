@@ -1,0 +1,15 @@
+[
+  {
+    "id": "paseo-plugin",
+    "path": "/home/corn/dev/projects/paseo-plugin",
+    "enabled": true,
+    "status": "running",
+    "media": [],
+    "installation": {
+      "identity": {
+        "kind": "directory",
+        "path": "/home/corn/dev/projects/paseo-plugin"
+      }
+    }
+  }
+]

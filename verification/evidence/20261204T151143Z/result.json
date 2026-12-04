@@ -1,0 +1,10 @@
+{
+  "feature": "rpc",
+  "url": "http://127.0.0.1:16767/",
+  "startedAt": "2026-12-04T15:11:43.214Z",
+  "pass": true,
+  "screenOpened": true,
+  "message": "Hello, Paseo!",
+  "evidence": "greeting-rpc.png",
+  "finishedAt": "2026-12-04T15:11:47.010Z"
+}
