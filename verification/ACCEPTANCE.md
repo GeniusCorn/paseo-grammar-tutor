@@ -36,5 +36,7 @@ than the annotated one, so the string was not accepted as a tight boundary.
 with three known errors was sent. The card came back with two notes (`I has went`, `buyed`),
 which proves the setting reaches the daemon and the prompt.
 
-Screenshots: `verification/evidence/20261205T023423Z-final/` (wide, narrow, dark) and
-`verification/evidence/20261205T023625Z-settings/` (settings screen with the change applied).
+The captures from these runs stay local: `verification/evidence/` holds the screenshots
+(wide, narrow, dark, and the settings screen with the change applied) and the small
+`result.json` from each run is committed beside them in the tree. Re-run the verification
+skill to regenerate the images.

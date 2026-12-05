@@ -1,3 +1,4 @@
 node_modules/
 .pi/exp/
 .pi/research/
+verification/evidence/**/*.png
