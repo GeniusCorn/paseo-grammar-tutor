@@ -1,19 +1,20 @@
-import type { PluginClientContext, PluginSidebarItemProps } from "@getpaseo/plugin/client";
-import { SidebarRow } from "@getpaseo/plugin/client/ui";
-import { GreetingScreen } from "./client/greeting";
-
-function GreetingItem({ currentScreen, openScreen }: PluginSidebarItemProps) {
-  return (
-    <SidebarRow
-      icon="MessageCircle"
-      active={currentScreen?.screenId === "greeting"}
-      onPress={() => openScreen({ screenId: "greeting" })}
-    />
-  );
-}
+import type { PluginClientContext } from "@getpaseo/plugin/client";
+import { TutorCard } from "./client/card.js";
+import { TutorSettingsScreen } from "./client/settings.js";
+import { cardData } from "./shared/review.js";
 
 export default function contribute(client: PluginClientContext) {
-  client.addScreen({ id: "greeting", title: "Greeting", Component: GreetingScreen });
-  client.addSidebarHeaderItem({ id: "greeting", title: "Greeting", Component: GreetingItem });
+  client.addTimelineRenderer({
+    kind: "tutor-review",
+    version: 1,
+    schema: cardData,
+    Component: TutorCard,
+  });
+  client.addSettingsScreen({
+    id: "tutor",
+    title: "Grammar tutor",
+    icon: "GraduationCap",
+    Component: TutorSettingsScreen,
+  });
   return () => {};
 }
