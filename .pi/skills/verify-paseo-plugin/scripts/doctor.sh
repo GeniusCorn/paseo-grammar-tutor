@@ -30,8 +30,8 @@ else
 fi
 
 if plugins=$(paseo --home "$H" plugin ls --json 2>/dev/null); then
-  line=$(printf '%s' "$plugins" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const p=JSON.parse(s).find(x=>x.id==='paseo-plugin'); console.log(p ? p.status+' '+p.enabled : 'missing')})")
-  [ "$line" = "running true" ] && ok "plugin paseo-plugin is running" || bad "plugin paseo-plugin is '$line', expected 'running true'"
+  line=$(printf '%s' "$plugins" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const p=JSON.parse(s).find(x=>x.id==='paseo-grammar-tutor'); console.log(p ? p.status+' '+p.enabled : 'missing')})")
+  [ "$line" = "running true" ] && ok "plugin paseo-grammar-tutor is running" || bad "plugin paseo-grammar-tutor is '$line', expected 'running true'"
 else
   bad "cannot list plugins for $H"
 fi

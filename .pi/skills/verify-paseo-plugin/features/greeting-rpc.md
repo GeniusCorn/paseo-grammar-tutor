@@ -25,7 +25,7 @@ Preconditions:
   The text `Hello, Paseo!` replaces the placeholder.
 - **Confirm the daemon side.** Run
   `paseo --home /tmp/paseo-verify-home plugin ls --json > <dir>/plugin.json` and
-  `paseo --home /tmp/paseo-verify-home plugin logs paseo-plugin > <dir>/plugin.log`.
+  `paseo --home /tmp/paseo-verify-home plugin logs paseo-grammar-tutor > <dir>/plugin.log`.
   `plugin.json` reports `running`; `plugin.log` has no handler or validation error.
 - **Proof.** `<dir>/greeting-rpc.png` shows `Hello, Paseo!`, and `<dir>/result.json`
   records the message and `"pass": true`.

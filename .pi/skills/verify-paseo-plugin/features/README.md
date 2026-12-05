@@ -1,4 +1,4 @@
-# paseo-plugin verification map
+# paseo-grammar-tutor verification map
 
 This directory is the maintained source for verifying the user-facing behavior of this
 plugin in the real Paseo app. Read the index, then use the matching feature file as the

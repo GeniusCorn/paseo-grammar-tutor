@@ -3,7 +3,11 @@ name: verify-paseo-plugin
 description: Verify this Paseo plugin (Greeting screen, RPC, external link) in the real Paseo web UI using a disposable daemon and headless Chromium. Use when asked to prove plugin behavior, check a UI change, reproduce a plugin bug, or capture verification evidence.
 ---
 
-# Verify paseo-plugin
+# Verify paseo-grammar-tutor
+
+The Greeting flow under `features/` is left over from the scaffold and no longer applies: the
+plugin now appends a review card under each user message. Drive a real message and read the card
+instead of the Greeting screen.
 
 Drives the real Paseo app. A disposable daemon is started on port 16767 with its own
 home in `/tmp`, the plugin is installed from this working tree, and headless Chromium
@@ -44,8 +48,8 @@ paseo --home /tmp/paseo-verify-home plugin install "$PWD"
 paseo --home /tmp/paseo-verify-home plugin ls
 ```
 
-`plugin ls` must show `paseo-plugin  running  yes`. A source edit needs
-`paseo --home /tmp/paseo-verify-home plugin reload paseo-plugin` before the next drive.
+`plugin ls` must show `paseo-grammar-tutor  running  yes`. A source edit needs
+`paseo --home /tmp/paseo-verify-home plugin reload paseo-grammar-tutor` before the next drive.
 
 Start headless Chromium (tmux job name `verify-chrome`, keep it running). The popup flag
 is required: the external-link check opens a tab from a script click.
@@ -67,7 +71,7 @@ bash .pi/skills/verify-paseo-plugin/scripts/doctor.sh
 ## Doctor
 
 `scripts/doctor.sh` is read-only and checks: daemon home is the `/tmp` one (not `~/.paseo`),
-listens on 127.0.0.1:16767, serves `<title>Paseo</title>`, `paseo-plugin` is `running`,
+listens on 127.0.0.1:16767, serves `<title>Paseo</title>`, `paseo-grammar-tutor` is `running`,
 Chrome's debug port answers, and `paseo --version` satisfies `requirements.paseo`.
 Run it first whenever a drive fails or an instance looks stale.
 
@@ -125,7 +129,7 @@ Add the daemon side to the same directory:
 ```bash
 OUT=verification/evidence/<stamp>
 paseo --home /tmp/paseo-verify-home plugin ls --json > "$OUT/plugin.json"
-paseo --home /tmp/paseo-verify-home plugin logs paseo-plugin > "$OUT/plugin.log"
+paseo --home /tmp/paseo-verify-home plugin logs paseo-grammar-tutor > "$OUT/plugin.log"
 ```
 
 Proof standards: click the real sidebar item and the real button, capture the screen
